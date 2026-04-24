@@ -26,78 +26,32 @@ class SimpleExampleAggregator(AbstractVisitor[List[Tuple[str, str]]]):
 
     def visit_option(self, node: "Option", **kwargs: Any) -> List[Tuple[str, str]]:
         """Should not visit Options directly."""
-        raise AssertionError("Should never visit an Option node.")
+        pass
 
     @staticmethod
     def _assemble_output(node: AbstractSchemaNode, data: Any) -> Any:
         """Assemble the output data according to the type of the node."""
-        if not data:
-            return {}
-        if node.many and not isinstance(data, (tuple, list)):
-            data = [data]
-        return {node.id: data}
+        pass
 
     def visit_object(self, node: "Object", **kwargs: Any) -> List[Tuple[str, str]]:
         """Implementation of an object visitor."""
-        examples = []
-        if node.examples:
-            object_examples = [
-                # Looks like false positive from mypy
-                # Can investigate how to simplify at a later point.
-                (
-                    example_input,
-                    self._assemble_output(node, example_output),
-                )
-                for example_input, example_output in node.examples
-            ]
-            examples.extend(object_examples)
-
-        # Collect examples from children
-        for child in node.attributes:
-            child_examples = child.accept(self)
-            # Take care of namespaces
-            child_examples = [
-                (example_input, self._assemble_output(node, example_output))
-                for example_input, example_output in child_examples
-            ]
-            examples.extend(child_examples)
-
-        return examples
+        pass
 
     def visit_selection(
         self, node: "Selection", **kwargs: Any
     ) -> List[Tuple[str, str]]:
         """Selection visitor."""
-        examples = []
-        for option in node.options:
-            for example in option.examples:
-                examples.append((example, self._assemble_output(node, option.id)))
-
-        for example_input, example_output in node.examples:
-            examples.append(
-                (example_input, self._assemble_output(node, example_output))
-            )
-
-        for null_example in node.null_examples:
-            examples.append((null_example, ""))
-        return examples
+        pass
 
     def visit_default(
         self, node: "AbstractSchemaNode", **kwargs: Any
     ) -> List[Tuple[str, str]]:
         """Default visitor implementation."""
-        if not isinstance(node, ExtractionSchemaNode):
-            raise AssertionError()
-        examples = []
-
-        for text, extraction in node.examples:
-            value = self._assemble_output(node, extraction)
-            examples.append((text, value))
-        return examples
+        pass
 
     def visit(self, node: "AbstractSchemaNode") -> List[Tuple[str, str]]:
         """Entry-point."""
-        return node.accept(self)
+        pass
 
 
 # PUBLIC API
@@ -118,4 +72,4 @@ def generate_examples(node: AbstractSchemaNode) -> List[Tuple[str, str]]:
     Returns:
         list of 2-tuples containing input, output pairs
     """
-    return SimpleExampleAggregator().visit(node)
+    pass

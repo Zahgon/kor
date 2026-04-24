@@ -36,17 +36,7 @@ def format_text(text: str, input_formatter: InputFormatter = None) -> str:
     Returns:
         The encoded text if it was encoded
     """
-    if input_formatter == "text_prefix":
-        return 'Text: """\n' + text + '\n"""'
-    elif input_formatter == "triple_quotes":
-        return '"""\n' + text + '\n"""'
-    elif input_formatter is None:
-        return text
-    else:
-        raise NotImplementedError(
-            f'No support for input encoding "{input_formatter}". '
-            ' Use one of "long_text" or None.'
-        )
+    pass
 
 
 def encode_examples(
@@ -55,14 +45,7 @@ def encode_examples(
     input_formatter: InputFormatter = None,
 ) -> List[Tuple[str, str]]:
     """Encode the output using the given encoder."""
-
-    return [
-        (
-            format_text(input_example, input_formatter=input_formatter),
-            encoder.encode(output_example),
-        )
-        for input_example, output_example in examples
-    ]
+    pass
 
 
 def initialize_encoder(
@@ -81,25 +64,4 @@ def initialize_encoder(
     Returns:
         An encoder instance
     """
-    if isinstance(encoder_or_encoder_class, str):
-        encoder_name = encoder_or_encoder_class.lower()
-        if encoder_name not in _ENCODER_REGISTRY:
-            raise ValueError(
-                f"Unknown encoder {encoder_name}. "
-                f"Use one of {sorted(_ENCODER_REGISTRY)}"
-            )
-        encoder_or_encoder_class = _ENCODER_REGISTRY[encoder_name]
-    if isinstance(encoder_or_encoder_class, type(Encoder)):
-        if issubclass(encoder_or_encoder_class, SchemaBasedEncoder):
-            return encoder_or_encoder_class(schema, **kwargs)
-        else:
-            return encoder_or_encoder_class(**kwargs)
-    elif isinstance(encoder_or_encoder_class, Encoder):
-        if kwargs:
-            raise ValueError("Unable to use kwargs with an encoder instance")
-        return encoder_or_encoder_class
-    else:
-        raise TypeError(
-            "Expected str, an encoder or encoder class, got"
-            f" {type(encoder_or_encoder_class)}"
-        )
+    pass

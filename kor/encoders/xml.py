@@ -9,38 +9,24 @@ LiteralType = Union[str, int, float]
 
 def _write_literal(tag_name: str, value: LiteralType) -> str:
     """Write literal."""
-    return f"<{tag_name}>{value}</{tag_name}>"
+    pass
 
 
 def _write_list(tag_name: str, values: Sequence[LiteralType]) -> str:
     """Write list."""
-    return "".join(_write_tag(tag_name, value) for value in values)
+    pass
 
 
 def _write_dict(tag_name: str, data: Mapping[str, Any]) -> str:
     """Write a dict."""
-    s_data = "".join(
-        [
-            _write_tag(key, value)
-            for key, value in sorted(data.items(), key=lambda item: item[0])
-        ]
-    )
-    return _write_tag(tag_name, s_data)
+    pass
 
 
 def _write_tag(
     tag_name: str, data: Union[LiteralType, Sequence[LiteralType], Mapping[str, Any]]
 ) -> str:
     """Write a tag."""
-    # Dispatch based on type.
-    if isinstance(data, (str, int, float)):
-        return _write_literal(tag_name, data)
-    elif isinstance(data, list):
-        return _write_list(tag_name, data)
-    elif isinstance(data, dict):
-        return _write_dict(tag_name, data)
-    else:
-        raise NotImplementedError(f"No support for {tag_name}")
+    pass
 
 
 class TagParser(HTMLParser):
@@ -76,33 +62,15 @@ class TagParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: Any) -> None:
         """Hook when a new tag is encountered."""
-        self.depth += 1
-        self.stack.append(defaultdict(list))
-        self.data = None
+        pass
 
     def handle_endtag(self, tag: str) -> None:
         """Hook when a tag is closed."""
-        self.depth -= 1
-        top_of_stack = dict(self.stack.pop(-1))  # Pop the dictionary we don't need it
-
-        # If a lead node
-        is_leaf = self.data is not None
-        # Annoying to type here, code is tested, hopefully OK
-        value = self.data if is_leaf else top_of_stack
-        # Difficult to type this correctly with mypy (maybe impossible?)
-        # Can be nested indefinitely, so requires self referencing type
-        self.stack[-1][tag].append(value)  # type: ignore
-        # Reset the data so we if we encounter a sequence of end tags, we
-        # don't confuse an outer end tag for belonging to a leaf node.
-        self.data = None
+        pass
 
     def handle_data(self, data: str) -> None:
         """Hook when handling data."""
-        # The only data that's allowed is whitespace or a comma surrounded by whitespace
-        if self.depth == 0 and data.strip() not in (",", ""):
-            # If this is triggered the parse should be considered invalid.
-            self.success = False
-        self.data = data
+        pass
 
 
 # PUBLIC API
@@ -140,29 +108,12 @@ class XMLEncoder(Encoder):
 
     def encode(self, obj: Mapping[str, Any]) -> str:
         """Encode the object as XML."""
-        if not isinstance(obj, dict):
-            raise TypeError(f"Expected {obj} to be of type dict, got {type(obj)}")
-        return "".join(_write_tag(key, value) for key, value in obj.items())
+        pass
 
     def decode(self, text: str) -> Dict[str, List[str]]:
         """Decode the XML as an object."""
-        tag_parser = TagParser()
-        tag_parser.feed(text)
-        if not tag_parser.success:
-            return {}
-        return dict(tag_parser.parse_data)
+        pass
 
     def get_instruction_segment(self) -> str:
         """Format the instructions segment."""
-        return (
-            "Please enclose the extracted information in HTML style tags with the tag"
-            " name corresponding to the corresponding component ID. Use angle style"
-            " brackets for the tags ('>' and '<'). Only output tags when you're"
-            " confident about the information that was extracted from the user's query."
-            " If you can extract several pieces of relevant information from the query,"
-            " then include all of them. If the type is an array, please repeat the"
-            " corresponding tag name multiple times once for each relevant extraction."
-            " Do NOT output anything except for the extracted information. Only output"
-            " information inside the HTML style tags. Do not include any notes or any"
-            " clarifications. "
-        )
+        pass

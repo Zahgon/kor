@@ -25,12 +25,12 @@ class JSONEncoder(Encoder):
             from kor import JSONEncoder
 
             json_encoder = JSONEncoder(use_tags=True)
-            data = {"name": "Café"}
+            data = {"name": "CafÃ©"}
             json_encoder.encode(data)
-            # '<json>{"name": "Café"}</json>'
+            # '<json>{"name": "CafÃ©"}</json>'
 
             json_encoder = JSONEncoder(use_tags=True, ensure_ascii=True)
-            data = {"name": "Café"}
+            data = {"name": "CafÃ©"}
             json_encoder.encode(data)
             # '<json>{"name": "Caf\\u00e9"}</json>'
 
@@ -60,10 +60,7 @@ class JSONEncoder(Encoder):
         Returns:
             The JSON encoded data as a string optionally wrapped in <json> tags.
         """
-        content = json.dumps(data)
-        if self.use_tags:
-            return wrap_in_tag("json", json.dumps(data, ensure_ascii=self.ensure_ascii))
-        return content
+        pass
 
     def decode(self, text: str) -> Any:
         """Decode the text as JSON.
@@ -77,19 +74,7 @@ class JSONEncoder(Encoder):
         Returns:
             The decoded JSON data.
         """
-        if self.use_tags:
-            content = unwrap_tag("json", text)
-        else:
-            content = text
-
-        if content is None:
-            return {}
-        try:
-            return json.loads(
-                content,
-            )
-        except json.JSONDecodeError as e:
-            raise ParseError(e)
+        pass
 
     def get_instruction_segment(self) -> str:
         """Get the format instructions for the given decoder.
@@ -97,14 +82,4 @@ class JSONEncoder(Encoder):
         This is a specification to the LLM that tells it how to shape its response
         so that the response can be structured properly using the given decoder.
         """
-        format_instructions = (
-            "Please output the extracted information in JSON format. Do not output"
-            " anything except for the extracted information. Do not add any clarifying"
-            " information. Do not add any fields that are not in the schema. If the"
-            " text contains attributes that do not appear in the schema, please ignore"
-            " them. All output must be in JSON format and follow the schema specified"
-            " above."
-        )
-        if self.use_tags:
-            format_instructions += " Wrap the JSON in <json> tags."
-        return format_instructions
+        pass

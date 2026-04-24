@@ -14,42 +14,12 @@ CONSECUTIVE_NEW_LINES = re.compile(r"\n(\s*\n)+", flags=re.UNICODE)
 
 def _get_mini_html(html: str, *, tags_to_remove: Tuple[str, ...] = tuple()) -> str:
     """Clean up HTML tags."""
-    try:
-        from bs4 import BeautifulSoup
-    except ImportError:
-        raise ImportError(
-            "Please install BeautifulSoup to use the HTML document processor. "
-            "You can do so by running `pip install beautifulsoup4`."
-        )
-    # Parse the HTML document using BeautifulSoup
-    soup = BeautifulSoup(html, "html.parser")
-
-    # Remove all CSS stylesheets
-    for stylesheet in soup.find_all("link", rel="stylesheet"):
-        stylesheet.extract()
-
-    for tag_to_remove in tags_to_remove:
-        # Remove all matching tags
-        for tag in soup.find_all(tag_to_remove):
-            tag.extract()
-
-    new_html = repr(soup)
-    return new_html
+    pass
 
 
 def _clean_html(html: str, *, tags_to_remove: Tuple[str, ...] = tuple()) -> str:
     """Clean up HTML and convert to markdown using markdownify."""
-    try:
-        import markdownify
-    except ImportError:
-        raise ImportError(
-            "Please install markdownify to use the HTML document processor. "
-            "You can do so by running `pip install markdownify`."
-        )
-
-    html = _get_mini_html(html, tags_to_remove=tags_to_remove)
-    md = markdownify.markdownify(html)
-    return CONSECUTIVE_NEW_LINES.sub("\n\n", md).strip()
+    pass
 
 
 ## PUBLIC API
@@ -78,8 +48,4 @@ class MarkdownifyHTMLProcessor(AbstractDocumentProcessor):
         Returns:
             The cleaned HTML
         """
-        new_document = document.copy()
-        new_document.page_content = _clean_html(
-            document.page_content, tags_to_remove=self.tags_to_remove
-        )
-        return new_document
+        pass

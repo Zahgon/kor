@@ -43,11 +43,11 @@ class ExtractionPromptValue(PromptValue):
 
     def to_string(self) -> str:
         """Format the prompt to a string."""
-        return self.string
+        pass
 
     def to_messages(self) -> List[BaseMessage]:
         """Get materialized messages."""
-        return self.messages
+        pass
 
 
 class ExtractionPromptTemplate(BasePromptTemplate):
@@ -69,78 +69,32 @@ class ExtractionPromptTemplate(BasePromptTemplate):
         text: str,
     ) -> PromptValue:
         """Format the prompt."""
-        text = format_text(text, input_formatter=self.input_formatter)
-        return ExtractionPromptValue(
-            string=self.to_string(text), messages=self.to_messages(text)
-        )
+        pass
 
     def format(self, **kwargs: Any) -> str:
         """Implementation of deprecated format method."""
-        raise NotImplementedError()
+        pass
 
     @property
     def _prompt_type(self) -> str:
         """Prompt type."""
-        return "ExtractionPromptTemplate"
+        pass
 
     def to_string(self, text: str) -> str:
         """Format the template to a string."""
-        instruction_segment = self.format_instruction_segment(self.node)
-        encoded_examples = self.generate_encoded_examples(self.node)
-        formatted_examples: List[str] = []
-
-        for in_example, output in encoded_examples:
-            formatted_examples.extend(
-                [
-                    f"Input: {in_example}",
-                    f"Output: {output}",
-                ]
-            )
-
-        formatted_examples.append(f"Input: {text}\nOutput:")
-        input_output_block = "\n".join(formatted_examples)
-        return f"{instruction_segment}\n\n{input_output_block}"
+        pass
 
     def to_messages(self, text: str) -> List[BaseMessage]:
         """Format the template to chat messages."""
-        instruction_segment = self.format_instruction_segment(self.node)
-
-        messages: List[BaseMessage] = [SystemMessage(content=instruction_segment)]
-        encoded_examples = self.generate_encoded_examples(self.node)
-
-        for example_input, example_output in encoded_examples:
-            messages.extend(
-                [
-                    HumanMessage(content=example_input),
-                    AIMessage(content=example_output),
-                ]
-            )
-
-        messages.append(HumanMessage(content=text))
-        return messages
+        pass
 
     def generate_encoded_examples(self, node: Object) -> List[Tuple[str, str]]:
         """Generate encoded examples."""
-        examples = generate_examples(node)
-        return encode_examples(
-            examples, self.encoder, input_formatter=self.input_formatter
-        )
+        pass
 
     def format_instruction_segment(self, node: Object) -> str:
         """Generate the instruction segment of the extraction."""
-        type_description = self.type_descriptor.describe(node)
-        format_instructions = self.encoder.get_instruction_segment()
-        input_variables = self.instruction_template.input_variables
-
-        formatting_kwargs = {}
-
-        if "type_description" in input_variables:
-            formatting_kwargs["type_description"] = type_description
-
-        if "format_instructions" in input_variables:
-            formatting_kwargs["format_instructions"] = format_instructions
-
-        return self.instruction_template.format(**formatting_kwargs)
+        pass
 
 
 # PUBLIC API
@@ -156,12 +110,4 @@ def create_langchain_prompt(
     instruction_template: Optional[PromptTemplate] = None,
 ) -> ExtractionPromptTemplate:
     """Create a langchain style prompt with specified encoder."""
-    return ExtractionPromptTemplate(
-        input_variables=["text"],
-        output_parser=KorParser(encoder=encoder, validator=validator, schema_=schema),
-        encoder=encoder,
-        node=schema,
-        input_formatter=input_formatter,
-        type_descriptor=type_descriptor,
-        instruction_template=instruction_template or DEFAULT_INSTRUCTION_TEMPLATE,
-    )
+    pass

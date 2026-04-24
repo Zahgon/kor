@@ -20,7 +20,7 @@ class Validator(abc.ABC):
         Returns:
             a cleaned version of the data, the type depends on the validator
         """
-        raise NotImplementedError()
+        pass
 
 
 class PydanticValidator(Validator):
@@ -48,31 +48,4 @@ class PydanticValidator(Validator):
         Returns:
             cleaned data instantiated as the corresponding pydantic model
         """
-        model_ = self.model_class  # a proxy to make code fit in char limit
-
-        if self.many:
-            exceptions: List[Exception] = []
-            records: List[BaseModel] = []
-
-            for item in data:
-                try:
-                    if PYDANTIC_MAJOR_VERSION == 1:
-                        record = model_.parse_obj(item)  # type: ignore[attr-defined]
-                    else:
-                        record = model_.model_validate(  # type: ignore[attr-defined]
-                            item
-                        )
-
-                    records.append(record)
-                except ValidationError as e:
-                    exceptions.append(e)
-            return records, exceptions
-        else:
-            try:
-                if PYDANTIC_MAJOR_VERSION == 1:
-                    record = model_.parse_obj(data)  # type: ignore[attr-defined]
-                else:
-                    record = model_.model_validate(data)  # type: ignore[attr-defined]
-                return record, []
-            except ValidationError as e:
-                return None, [e]
+        pass

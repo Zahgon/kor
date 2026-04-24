@@ -9,4 +9,4 @@ class AbstractDocumentProcessor(abc.ABC):
     @abc.abstractmethod
     def process(self, document: Document) -> Document:
         """Process document."""
-        raise NotImplementedError()
+        pass

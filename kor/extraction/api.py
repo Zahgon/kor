@@ -26,18 +26,7 @@ async def _extract_from_document_with_semaphore(
     source_uid: str,
 ) -> DocumentExtraction:
     """Extract from document with a semaphore to limit concurrency."""
-    async with semaphore:
-        extraction_result: Extraction = cast(
-            Extraction, await chain.ainvoke(document.page_content)
-        )
-        return {
-            "uid": uid,
-            "source_uid": source_uid,
-            "data": extraction_result["data"],
-            "raw": extraction_result["raw"],
-            "validated_data": extraction_result["validated_data"],
-            "errors": extraction_result["errors"],
-        }
+    pass
 
 
 # PUBLIC API
@@ -97,35 +86,7 @@ def create_extraction_chain(
         chain = create_extraction_chain(llm, node, encoder_or_encoder_class="JSON",
                                         input_formatter="triple_quotes")
     """
-
-    if verbose is not None:
-        raise NotImplementedError(
-            "The verbose argument is no longer supported. Instead if you want to see "
-            "verbose output, please reference this guide for more information: "
-            "https://python.langchain.com/v0.2/docs/how_to/debugging "
-        )
-
-    if not isinstance(node, Object):
-        raise ValueError(f"node must be an Object got {type(node)}")
-    encoder = initialize_encoder(encoder_or_encoder_class, node, **encoder_kwargs)
-    type_descriptor_to_use = initialize_type_descriptors(type_descriptor)
-
-    prompt = create_langchain_prompt(
-        node,
-        encoder,
-        type_descriptor_to_use,
-        validator=validator,
-        instruction_template=instruction_template,
-        input_formatter=input_formatter,
-    )
-
-    chain = (
-        prompt
-        | llm
-        | StrOutputParser()
-        | KorParser(encoder=encoder, validator=validator, schema_=node)
-    )
-    return chain
+    pass
 
 
 async def extract_from_documents(
@@ -163,32 +124,4 @@ async def extract_from_documents(
         A list of extraction results
         if return_exceptions = True, the exceptions may be returned as well.
     """
-    semaphore = asyncio.Semaphore(value=max_concurrency)
-
-    tasks = []
-    for idx, doc in enumerate(documents):
-        if use_uid:
-            source_uid = doc.metadata.get("uid")
-            if source_uid is None:
-                raise ValueError(
-                    f"uid not found in document metadata for document {idx}"
-                )
-            # C
-            source_uid = str(source_uid)
-        else:
-            source_uid = str(idx)
-
-        extraction_uid = (
-            extraction_uid_function(doc) if extraction_uid_function else source_uid
-        )
-
-        tasks.append(
-            asyncio.ensure_future(
-                _extract_from_document_with_semaphore(
-                    semaphore, chain, doc, extraction_uid, source_uid
-                )
-            )
-        )
-
-    results = await asyncio.gather(*tasks, return_exceptions=return_exceptions)
-    return results
+    pass

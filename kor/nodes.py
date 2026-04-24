@@ -31,31 +31,31 @@ class AbstractVisitor(Generic[T], abc.ABC):
 
     def visit_text(self, node: Text, **kwargs: Any) -> T:
         """Visit text node."""
-        return self.visit_default(node, **kwargs)
+        pass
 
     def visit_number(self, node: Number, **kwargs: Any) -> T:
         """Visit text node."""
-        return self.visit_default(node, **kwargs)
+        pass
 
     def visit_object(self, node: Object, **kwargs: Any) -> T:
         """Visit object node."""
-        return self.visit_default(node, **kwargs)
+        pass
 
     def visit_selection(self, node: Selection, **kwargs: Any) -> T:
         """Visit selection node."""
-        return self.visit_default(node, **kwargs)
+        pass
 
     def visit_option(self, node: Option, **kwargs: Any) -> T:
         """Visit option node."""
-        return self.visit_default(node, **kwargs)
+        pass
 
     def visit_default(self, node: AbstractSchemaNode, **kwargs: Any) -> T:
         """Default node implementation."""
-        raise NotImplementedError()
+        pass
 
     def visit_bool(self, node: Bool, **kwargs: Any) -> T:
         """Visit bool node."""
-        return self.visit_default(node, **kwargs)
+        pass
 
 
 class AbstractSchemaNode(BaseModel):
@@ -78,7 +78,7 @@ class AbstractSchemaNode(BaseModel):
     @abc.abstractmethod
     def accept(self, visitor: AbstractVisitor[T], **kwargs: Any) -> T:
         """Accept a visitor."""
-        raise NotImplementedError()
+        pass
 
     # Update return type to `Self` when bumping python version.
     def replace(
@@ -87,12 +87,7 @@ class AbstractSchemaNode(BaseModel):
         description: Optional[str] = None,
     ) -> "AbstractSchemaNode":
         """Wrapper around data-classes replace."""
-        new_object = copy.copy(self)
-        if id:
-            new_object.id = id
-        if description:
-            new_object.description = description
-        return new_object
+        pass
 
 
 class ExtractionSchemaNode(AbstractSchemaNode, abc.ABC):
@@ -126,24 +121,11 @@ class ExtractionSchemaNode(AbstractSchemaNode, abc.ABC):
     @classmethod
     def parse_obj(cls, data: dict) -> ExtractionSchemaNode:
         """Parse an object."""
-        if PYDANTIC_MAJOR_VERSION != 1:
-            raise NotImplementedError("Only supported for pydantic 1.x")
-        type_ = data.pop(TYPE_DISCRIMINATOR_FIELD, None)
-        if type_ is None:
-            raise ValueError(f"Need to specify type ({TYPE_DISCRIMINATOR_FIELD})")
-        for sub in cls.__subclasses__():
-            if type_ == sub.__name__:
-                return sub(**data)
-        raise TypeError(f"Unknown sub-type: {type_}")
+        pass
 
     @classmethod
     def validate(cls: Type[ExtractionSchemaNode], v: Any) -> ExtractionSchemaNode:
-        if isinstance(v, dict):
-            return cls.parse_obj(v)
-        elif isinstance(v, cls):
-            return v
-        else:
-            raise TypeError(f"Unsupported type: {type(v)}")
+        pass
 
 
 class Number(ExtractionSchemaNode):
@@ -155,7 +137,7 @@ class Number(ExtractionSchemaNode):
 
     def accept(self, visitor: AbstractVisitor[T], **kwargs: Any) -> T:
         """Accept a visitor."""
-        return visitor.visit_number(self, **kwargs)
+        pass
 
 
 class Text(ExtractionSchemaNode):
@@ -165,7 +147,7 @@ class Text(ExtractionSchemaNode):
 
     def accept(self, visitor: AbstractVisitor[T], **kwargs: Any) -> T:
         """Accept a visitor."""
-        return visitor.visit_text(self, **kwargs)
+        pass
 
 
 class Bool(ExtractionSchemaNode):
@@ -175,7 +157,7 @@ class Bool(ExtractionSchemaNode):
 
     def accept(self, visitor: AbstractVisitor[T], **kwargs: Any) -> T:
         """Accept a visitor."""
-        return visitor.visit_bool(self, **kwargs)
+        pass
 
 
 class Option(AbstractSchemaNode):
@@ -185,7 +167,7 @@ class Option(AbstractSchemaNode):
 
     def accept(self, visitor: AbstractVisitor[T], **kwargs: Any) -> T:
         """Accept a visitor."""
-        return visitor.visit_option(self, **kwargs)
+        pass
 
 
 class Selection(AbstractSchemaNode):
@@ -227,7 +209,7 @@ class Selection(AbstractSchemaNode):
 
     def accept(self, visitor: AbstractVisitor[T], **kwargs: Any) -> T:
         """Accept a visitor."""
-        return visitor.visit_selection(self, **kwargs)
+        pass
 
 
 class Object(AbstractSchemaNode):
@@ -271,22 +253,14 @@ class Object(AbstractSchemaNode):
 
     def accept(self, visitor: AbstractVisitor[T], **kwargs: Any) -> T:
         """Accept a visitor."""
-        return visitor.visit_object(self, **kwargs)
+        pass
 
     @classmethod
     def parse_raw(cls, *args: Any, **kwargs: Any) -> Object:
         """Parse raw data."""
-        if PYDANTIC_MAJOR_VERSION != 1:
-            raise NotImplementedError(
-                f"parse_raw is not supported for pydantic {PYDANTIC_MAJOR_VERSION}"
-            )
-        return super().parse_raw(*args, **kwargs)
+        pass
 
     @classmethod
     def parse_obj(cls, *args: Any, **kwargs: Any) -> Object:
         """Parse an object."""
-        if PYDANTIC_MAJOR_VERSION != 1:
-            raise NotImplementedError(
-                f"parse_obj is not supported for pydantic {PYDANTIC_MAJOR_VERSION}"
-            )
-        return super().parse_obj(*args, **kwargs)
+        pass

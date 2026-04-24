@@ -36,7 +36,7 @@ class Encoder(abc.ABC):
 
         Used to guide the LLM on how to format its output.
         """
-        raise NotImplementedError()
+        pass
 
 
 class SchemaBasedEncoder(Encoder, abc.ABC):
